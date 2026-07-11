@@ -1,0 +1,101 @@
+<main class="tasks-page">
+  <nav class="navbar" aria-label="Navegação principal">
+    <%= link_to tasks_path, class: "brand" do %>
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span>Taskflow</span>
+    <% end %>
+    <div class="profile-area">
+      <label class="profile-photo" for="profile-photo-input" title="Alterar foto de perfil">
+        <span class="profile-initials">JC</span>
+        <img id="profile-photo-preview" alt="Foto de perfil de João Carlos" hidden>
+        <span class="profile-photo-edit" aria-hidden="true">✎</span>
+      </label>
+      <input id="profile-photo-input" class="sr-only" type="file" accept="image/*">
+      <div>
+        <strong>João Carlos</strong>
+        <span>Bem-vindo de volta!</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="theme-switch" aria-label="Escolha o tema visual">
+    <span aria-hidden="true">☼</span>
+    <button type="button" class="theme-button" data-theme-value="light">Claro</button>
+    <button type="button" class="theme-button" data-theme-value="dark">Escuro</button>
+    <span aria-hidden="true">☾</span>
+  </div>
+
+  <section class="page-header">
+    <div>
+      <p class="eyebrow">Planejamento pessoal</p>
+      <h1><%= @titulo %></h1>
+      <p class="page-subtitle">Organize suas prioridades e mantenha o foco no que importa.</p>
+    </div>
+    <div class="task-counter" aria-label="Total de tarefas">
+      <strong><%= @tasks.count %></strong>
+      <span><%= @tasks.count == 1 ? "tarefa" : "tarefas" %></span>
+    </div>
+  </section>
+
+  <%= form_with url: tasks_path, method: :get, class: "search-form" do |form| %>
+    <%= form.label :search, "Pesquisar tarefas", class: "sr-only" %>
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <%= form.search_field :search, value: params[:search], placeholder: "Pesquisar por título ou descrição..." %>
+    <%= form.submit "Pesquisar", class: "search-button" %>
+  <% end %>
+
+  <section class="form-card" aria-labelledby="new-task-title">
+    <div class="section-heading">
+      <div class="heading-icon" aria-hidden="true">＋</div>
+      <div>
+        <p class="eyebrow">Nova tarefa</p>
+        <h2 id="new-task-title">O que precisa ser feito?</h2>
+      </div>
+    </div>
+    <%= render "form", task: @task, submit_label: "Adicionar tarefa" %>
+  </section>
+
+  <section class="tasks-section" aria-labelledby="tasks-title">
+    <div class="section-heading section-heading--list">
+      <div>
+        <p class="eyebrow">Visão geral</p>
+        <h2 id="tasks-title">Suas tarefas</h2>
+      </div>
+      <span class="list-count"><%= @tasks.count %> no total</span>
+    </div>
+
+    <% if @tasks.any? %>
+      <div class="tasks-list">
+        <% @tasks.each do |task| %>
+          <% priority_class = { "Baixa" => "low", "Média" => "medium", "Alta" => "high" }[task.priority] || "low" %>
+          <article class="task-card <%= "task-card--completed" if task.completed %>">
+            <div class="task-status" aria-hidden="true"><%= task.completed ? "✓" : "○" %></div>
+            <div class="task-content">
+              <div class="task-card__header">
+                <h3><%= task.title %></h3>
+                <div class="task-labels">
+                  <span class="category"><%= task.category %></span>
+                  <span class="priority priority--<%= priority_class %>"><%= task.priority %></span>
+                </div>
+              </div>
+              <p class="task-description"><%= task.description %></p>
+              <p class="completion-status">
+                <span aria-hidden="true"><%= task.completed ? "✓" : "○" %></span>
+                <%= task.completed ? "Concluída" : "Em andamento" %>
+              </p>
+            </div>
+            <%= link_to edit_task_path(task), class: "edit-button", aria: { label: "Editar tarefa #{task.title}" } do %>
+              <span aria-hidden="true">✎</span><span>Editar</span>
+            <% end %>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <div class="empty-state__icon" aria-hidden="true">✓</div>
+        <h3>Sua lista está livre</h3>
+        <p>Adicione uma tarefa acima para começar a organizar seu dia.</p>
+      </div>
+    <% end %>
+  </section>
+</main>

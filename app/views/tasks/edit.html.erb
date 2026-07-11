@@ -1,0 +1,35 @@
+<h1>Editar Tarefa</h1>
+
+<%= form_with model: @task do |form| %>
+
+<div>
+  <%= form.label :title %>
+  <%= form.text_field :title %>
+</div>
+
+<br>
+
+<div>
+  <%= form.label :description %>
+  <%= form.text_area :description %>
+</div>
+
+<br>
+
+<div>
+  <%= form.label :priority %>
+  <%= form.select :priority, ["Baixa", "Média", "Alta"] %>
+</div>
+
+<br>
+
+<div>
+  <%= form.check_box :completed %>
+  <%= form.label :completed %>
+</div>
+
+<br>
+
+<%= form.submit "Salvar Alterações" %>
+
+<% end %>

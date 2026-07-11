@@ -1,0 +1,53 @@
+<% if task.errors.any? %>
+  <div class="form-errors" role="alert">
+    <strong>Não foi possível salvar a tarefa.</strong>
+    <ul>
+      <% task.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: task, class: "task-form" do |form| %>
+  <div class="field-group">
+    <%= form.label :title, "Título da tarefa" %>
+    <%= form.text_field :title, placeholder: "Ex.: Preparar apresentação semanal", autofocus: true %>
+  </div>
+
+  <div class="field-group">
+    <%= form.label :description, "Descrição" %>
+    <%= form.text_area :description, rows: 4, placeholder: "Adicione contexto, próximos passos ou observações..." %>
+  </div>
+
+  <div class="form-row">
+    <div class="field-group">
+      <%= form.label :priority, "Prioridade" %>
+      <div class="select-wrapper">
+        <%= form.select :priority, ["Baixa", "Média", "Alta"] %>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <%= form.label :category, "Categoria" %>
+      <div class="select-wrapper">
+        <%= form.select :category, Task::CATEGORIES, prompt: "Selecione uma categoria" %>
+      </div>
+    </div>
+
+    <div class="completion-field">
+      <%= form.check_box :completed %>
+      <%= form.label :completed do %>
+        <span class="checkbox-indicator" aria-hidden="true">✓</span>
+        <span><strong>Concluída</strong><small>Marcar como finalizada</small></span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <% if task.persisted? %>
+      <%= link_to "Cancelar", tasks_path, class: "button button--secondary" %>
+    <% end %>
+    <%= form.submit submit_label, class: "button button--primary" %>
+  </div>
+<% end %>
