@@ -24,6 +24,20 @@
   </head>
 
   <body>
+    <% if notice.present? %>
+      <p class="notice"><%= notice %></p>
+    <% end %>
+
+    <% if alert.present? %>
+      <p class="alert"><%= alert %></p>
+    <% end %>
+
+    <% if user_signed_in? %>
+      <div class="user-menu">
+        <%= button_to "Sair", destroy_user_session_path, method: :delete, class: "button button--secondary user-menu__logout" %>
+      </div>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>

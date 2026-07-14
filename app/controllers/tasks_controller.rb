@@ -1,4 +1,6 @@
 class TasksController < ApplicationController
+  # Devise redireciona visitantes não autenticados para /users/sign_in.
+  before_action :authenticate_user!
 
   def index
     @titulo = "Minha Lista de Tarefas"
