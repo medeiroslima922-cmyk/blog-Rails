@@ -37,7 +37,13 @@
             <%= f.label :password, "Senha" %>
             <%= link_to "Esqueceu a senha?", new_password_path(resource_name) %>
           </div>
-          <%= f.password_field :password, autocomplete: "current-password", placeholder: "Digite sua senha" %>
+          <div class="password-field">
+            <%= f.password_field :password, autocomplete: "current-password", placeholder: "Digite sua senha", class: "password-input" %>
+            <%# Alterna a visualização da senha. %>
+            <button type="button" class="password-toggle" aria-label="Mostrar senha" aria-pressed="false">
+              <span aria-hidden="true">👁</span>
+            </button>
+          </div>
         </div>
 
         <% if devise_mapping.rememberable? %>

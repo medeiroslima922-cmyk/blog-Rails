@@ -31,12 +31,24 @@
           <% if @minimum_password_length %>
             <span class="auth-hint">Pelo menos <%= @minimum_password_length %> caracteres</span>
           <% end %>
-          <%= f.password_field :password, autocomplete: "new-password", placeholder: "Crie uma senha" %>
+          <div class="password-field">
+            <%= f.password_field :password, autocomplete: "new-password", placeholder: "Crie uma senha", class: "password-input" %>
+            <%# Alterna a visualização da senha. %>
+            <button type="button" class="password-toggle" aria-label="Mostrar senha" aria-pressed="false">
+              <span aria-hidden="true">👁</span>
+            </button>
+          </div>
         </div>
 
         <div class="auth-field">
           <%= f.label :password_confirmation, "Confirme sua senha" %>
-          <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Repita sua senha" %>
+          <div class="password-field">
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Repita sua senha", class: "password-input" %>
+            <%# Alterna a visualização da senha. %>
+            <button type="button" class="password-toggle" aria-label="Mostrar senha" aria-pressed="false">
+              <span aria-hidden="true">👁</span>
+            </button>
+          </div>
         </div>
 
         <%= f.submit "Criar minha conta", class: "button button--primary auth-submit" %>
